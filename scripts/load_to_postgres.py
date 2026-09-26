@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine,text
 from sqlalchemy.engine import URL
 from inspect_data import DataSetScanner
-import pandas as pd
 
 from library import files
 

@@ -13,7 +13,9 @@ services:
       - ./sql:/docker-entrypoint-initdb.d
 
   superset:
-    image: apache/superset:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.superset
     container_name: metro_superset
     environment:
       SUPERSET_SECRET_KEY: metro_superset_secret_key
