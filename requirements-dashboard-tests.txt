@@ -1,2 +1,0 @@
-# Optional: browser checks and real screenshots, not needed to run Superset.
-playwright==1.60.0
