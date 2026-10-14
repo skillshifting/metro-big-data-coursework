@@ -56,6 +56,21 @@ DBT формирует следующие таблицы в схеме `mart`:
 - [X] Core заполнен
 - [X] DBT настроен
 - [X] Mart создан
-- [ ] Superset настроен
-- [ ] Аналитика построена
+- [X] Superset настроен
+- [X] Аналитика построена
 - [ ] Курсовая оформлена
+
+## Готовые дашборды
+
+После `docker compose up -d` откройте Superset и войдите под существующей учётной записью:
+
+- [Обзор пассажиропотока](http://localhost:8088/superset/dashboard/metro-overview/)
+- [Станции и линии](http://localhost:8088/superset/dashboard/metro-stations/)
+- [География](http://localhost:8088/superset/dashboard/metro-geography/)
+- [Качество данных](http://localhost:8088/superset/dashboard/metro-quality/)
+
+35 визуализаций, общие фильтры, сопоставимый рост год к году, тепловая карта и
+географическая схема станций. Существующие графики и черновой дашборд сохранены.
+
+Методика, повторная сборка и проверки: [reports/DASHBOARDS.md](reports/DASHBOARDS.md).
+Реальные скриншоты: [reports/screenshots/](reports/screenshots/).

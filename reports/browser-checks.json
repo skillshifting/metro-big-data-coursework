@@ -1,0 +1,29 @@
+[
+  {
+    "dashboard": "metro-overview",
+    "status": "passed",
+    "charts": 9
+  },
+  {
+    "dashboard": "metro-stations",
+    "status": "passed",
+    "charts": 9
+  },
+  {
+    "dashboard": "metro-geography",
+    "status": "passed",
+    "charts": 9
+  },
+  {
+    "dashboard": "metro-quality",
+    "status": "passed",
+    "charts": 8
+  },
+  {
+    "test": "native year + quarter filters",
+    "status": "passed",
+    "year": 2025,
+    "quarter": "II квартал",
+    "incoming_billions_rounded": 0.59
+  }
+]

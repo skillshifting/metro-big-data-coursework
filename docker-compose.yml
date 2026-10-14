@@ -19,12 +19,15 @@ services:
     container_name: metro_superset
     environment:
       SUPERSET_SECRET_KEY: metro_superset_secret_key
+      MAPBOX_API_KEY: ${MAPBOX_API_KEY:-}
+      SUPERSET_CONFIG_PATH: /app/superset_config.py
     ports:
       - "8088:8088"
     depends_on:
       - postgres
     volumes:
       - superset_home:/app/superset_home
+      - ./superset_config.py:/app/superset_config.py:ro
 
 volumes:
   postgres_data:
