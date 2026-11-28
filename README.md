@@ -137,34 +137,6 @@ docker compose up -d
 
 Район станции определяется по большинству её вестибюлей на линии, координаты — по их среднему положению. Записи без геопривязки сохраняются в итогах; нулевой поток не объявляется автоматически ошибкой. Источник не содержит часов пик, дней недели или загрузки поездов. Объём данных небольшой: проект демонстрирует архитектуру аналитического хранилища, а не масштаб Spark/Hadoop.
 
-<details>
-<summary><strong>Повторная сборка дашбордов и проверки</strong></summary>
-
-Выполняйте команды из корня проекта. Требуются заполненный `core`, подключение Superset с именем `PostgreSQL` и пользователь `admin`.
-
-```bash
-docker exec -i metro_postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < sql/04_dashboard_view.sql
-docker cp scripts/build_superset_dashboards.py metro_superset:/app/metro_dashboards.py
-docker exec metro_superset /app/.venv/bin/python /app/metro_dashboards.py
-```
-
-Сборщик обновляет только собственные объекты с ключами `МЕТРО · …` и `metro-…`, без дубликатов. Ручные изменения этих объектов заменяются. Перед сборкой создаётся резервная копия SQLite в `/app/superset_home/metro_backups/` внутри volume.
-
-```bash
-docker exec -i metro_postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < sql/05_validate_dashboard.sql
-docker cp scripts/validate_superset_dashboards.py metro_superset:/app/validate_metro.py
-docker exec metro_superset /app/.venv/bin/python /app/validate_metro.py
-```
-
-По сохранённому отчёту проверок **35 из 35 запросов прошли**. Браузерные результаты — [`reports/browser-checks.json`](reports/browser-checks.json), скриншоты — [`reports/screenshots/`](reports/screenshots/).
-
-Для повторной браузерной проверки установите зависимости из `requirements-dashboard-tests.txt` и Chromium (`python -m playwright install chromium`). После входа в Superset сохраните свежий Playwright storage state **вне репозитория**:
-
-```bash
-python scripts/render_superset_dashboards.py --storage-state /absolute/private/path/session.json
-```
-
-Storage state содержит авторизацию: не передавайте его другим и удаляйте после проверки. Проверка рассчитана на исходный CSV-снимок и десктоп 1600×1100. При обновлении Superset отдельно проверяйте совместимость географической визуализации: она использует legacy API.
 
 </details>
 
